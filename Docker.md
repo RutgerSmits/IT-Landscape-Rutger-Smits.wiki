@@ -25,6 +25,10 @@ services:
       - '1025:1025'
       - '8025:8025'
 ```
+Het uitvoeren van de file kan simpelweg gedaan worden met het volgende commando (zorg dat je in de folder, waar de docker-compose file staat, bent).
+```sh
+~$ docker-compose up
+```
 
 
 ***
