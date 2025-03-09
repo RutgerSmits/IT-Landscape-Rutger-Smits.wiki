@@ -1,7 +1,9 @@
 # Docker
-Een vaak voorkomend probleem in de IT sector is wanneer je een applicatie maakt, en deze volledig werkt, maar de moment dat een collega deze probeert te runnen op zijn/haar machine, werkt de applicatie niet, omdat bijvoorbeeld zijn/haar Spring Boot versie anders is dan de jouwe. Om dit probleem tegen de gaan kan je gebruik maken van containers. Het voordeel van containers is dat het framework waar de applicatie op draait mee gepackaged wordt, waardoor er geen nood is om de juiste versie van het framework te installeren.
+Een veelvoorkomend probleem in de IT-sector is dat een applicatie volledig werkt op de ene machine, maar niet op die van een collega. Dit kan bijvoorbeeld gebeuren omdat zijn of haar Spring Boot-versie anders is dan de jouwe. Om dit probleem te voorkomen, kun je gebruikmaken van containers.
 
-Docker is een van de software tools die containers ondersteund en waarover deze wiki pagina zal gaan.
+Het voordeel van containers is dat het framework waarop de applicatie draait, wordt meegeleverd, waardoor het niet nodig is om handmatig de juiste versie van het framework te installeren.
+
+Docker is een van de softwaretools die containers ondersteunt en waarover deze wikipagina zal gaan.
 
 <img src="https://cdn.freebiesupply.com/logos/large/2x/docker-logo-png-transparent.png" alt="docker logo" width="200"/>
 
