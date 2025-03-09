@@ -14,7 +14,7 @@ Docker is een van de softwaretools die containers ondersteunt en waarover deze w
 Zoals we hebben gezien, is het opzetten en uitvoeren van een Docker-container eenvoudig. In de praktijk zul je echter vaak meerdere containers moeten stoppen, updaten en opnieuw opstarten bij elke wijziging aan de applicatie. Dit kan al snel veel werk opleveren. Om dit te vergemakkelijken, bestaat Docker Compose. Met Docker Compose kun je met een _docker-compose_ bestand snel alle benodigde containers bouwen en opstarten.
 ### Voorbeeld
 Het volgende voorbeeld komt van een Spring Boot applicatie die communiceerd met een PostgreSQL database en een MailHog mail client. De applicatie zelf wordt niet gecontaineriseerd.
-```
+```yaml
 services:
   database:
     profiles:
@@ -33,7 +33,24 @@ services:
       - '1025:1025'
       - '8025:8025'
 ```
-Het uitvoeren van de file kan simpelweg gedaan worden met het volgende commando (zorg dat je in de folder, waar de docker-compose file staat, bent).
+Er worden twee services gedefinieerd: __database__ en __mailhog__.
+#### Database
+* ```profiles: - prod```
+
+De database wordt alleen gebruikt wanneer het profiel 'prod' actief is. Dit is minder relevant voor deze tutorial.
+* ```image: 'postgres:16'```
+
+De officiële image van PostgreSQL 16 wordt gebruikt. Als deze nog niet gedownload is, gebeurt dit automatisch bij het uitvoeren van het bestand.
+
+* ```ports: - '5432:5432'```
+
+Poort 5432 van de host wordt doorgestuurd naar poort 5432 van de container. Dit is belangrijk, zodat andere containers of applicaties weten hoe ze met de database kunnen communiceren.
+
+* ```environment: POSTGRES_USER=admin```, ```environment: POSTGRES_DB=foodDelivery```, ```environment: POSTGRES_PASSWORD=password```
+
+Dit zijn omgevingsvariabelen die worden gebruikt om de database te configureren. De naam van de beheerder (admin) is '__admin__', de naam van de database is '__foodDelivery__', en het wachtwoord van de beheerder om toegang te krijgen tot de database is '__password__'.
+
+Het uitvoeren van het bestand kan eenvoudig worden gedaan met het volgende commando (zorg ervoor dat je in de map staat waar het docker-compose bestand zich bevindt).
 ```sh
 ~$ docker-compose up
 ```
