@@ -53,7 +53,7 @@ Dit zijn omgevingsvariabelen die worden gebruikt om de database te configureren.
 
 * ```image: mailhog/mailhog:latest```
 
-De officiële, meest recente, image van Mailhog wordt gebruikt. Ook hier, as deze nog niet gedownload is, wordt dit automatisch gedaan bij het uitvoeren van het bestand.
+De officiële en meest recente image van MailHog wordt gebruikt. Ook hier geldt dat als deze nog niet is gedownload, dit automatisch gebeurt bij het uitvoeren van het bestand.
 
 * ```ports: - '1025:1025'```, ```ports: - '8025:8025'```
 
