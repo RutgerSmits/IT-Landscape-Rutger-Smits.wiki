@@ -54,38 +54,3 @@ Het uitvoeren van het bestand kan eenvoudig worden gedaan met het volgende comma
 ```sh
 ~$ docker-compose up
 ```
-
-
-***
-
-
-# Header1
-## Header2
-### Header3
-#### Header4
-
-**Bold**
-
-_Italic_
-
-`
-print("code line")
-`
-
-```
-print("code block")
-System.out.println("code block");
-```
-* Item 1
-* Item 2
-1. Item 1
-2. Item 2
-
-
-***
-
-
-> Blockquote
-
-URL: [localhost](http://localhost)
-
