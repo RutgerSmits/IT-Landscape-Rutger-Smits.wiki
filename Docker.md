@@ -1,4 +1,3 @@
-# Docker
 Een veelvoorkomend probleem in de IT-sector is dat een applicatie volledig werkt op de ene machine, maar niet op die van een collega. Dit kan bijvoorbeeld gebeuren omdat zijn of haar Spring Boot-versie anders is dan de jouwe. Om dit probleem te voorkomen, kun je gebruikmaken van containers.
 
 Het voordeel van containers is dat het framework waarop de applicatie draait, wordt meegeleverd, waardoor het niet nodig is om handmatig de juiste versie van het framework te installeren.
@@ -7,12 +6,12 @@ Docker is een van de softwaretools die containers ondersteunt en waarover deze w
 
 <img src="https://cdn.freebiesupply.com/logos/large/2x/docker-logo-png-transparent.png" alt="docker logo" width="200"/>
 
-## Installatie
-## Basiscommando's
-## Dockerfile
-## Docker Compose
+# Installatie
+# Basiscommando's
+# Dockerfile
+# Docker Compose
 Zoals we hebben gezien, is het opzetten en uitvoeren van een Docker-container eenvoudig. In de praktijk zul je echter vaak meerdere containers moeten stoppen, updaten en opnieuw opstarten bij elke wijziging aan de applicatie. Dit kan al snel veel werk opleveren. Om dit te vergemakkelijken, bestaat Docker Compose. Met Docker Compose kun je met een _docker-compose_ bestand snel alle benodigde containers bouwen en opstarten.
-### Voorbeeld
+## Voorbeeld
 Het volgende voorbeeld komt van een Spring Boot applicatie die communiceerd met een PostgreSQL database en een MailHog mail client. De applicatie zelf wordt niet gecontaineriseerd.
 ```yaml
 services:
@@ -34,7 +33,7 @@ services:
       - '8025:8025'
 ```
 Er worden twee services gedefinieerd: __database__ en __mailhog__.
-#### Database
+### Database
 * ```profiles: - prod```
 
 De database wordt alleen gebruikt wanneer het profiel 'prod' actief is. Dit is minder relevant voor deze tutorial.
@@ -49,6 +48,14 @@ Poort 5432 van de host wordt doorgestuurd naar poort 5432 van de container. Dit 
 * ```environment: POSTGRES_USER=admin```, ```environment: POSTGRES_DB=foodDelivery```, ```environment: POSTGRES_PASSWORD=password```
 
 Dit zijn omgevingsvariabelen die worden gebruikt om de database te configureren. De naam van de beheerder (admin) is '__admin__', de naam van de database is '__foodDelivery__', en het wachtwoord van de beheerder om toegang te krijgen tot de database is '__password__'.
+
+### Mailhog
+
+* ```image: mailhog/mailhog:latest```
+
+De officiële, meest recente, image van Mailhog wordt gebruikt. Ook hier, as deze nog niet gedownload is, wordt dit automatisch gedaan bij het uitvoeren van het bestand.
+
+* ```ports: - '1025:1025'```, ```ports: - '8025:8025'```
 
 Het uitvoeren van het bestand kan eenvoudig worden gedaan met het volgende commando (zorg ervoor dat je in de map staat waar het docker-compose bestand zich bevindt).
 ```sh
