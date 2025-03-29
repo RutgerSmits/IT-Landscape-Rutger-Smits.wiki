@@ -57,6 +57,8 @@ De officiële en meest recente image van MailHog wordt gebruikt. Ook hier geldt 
 
 * ```ports: - '1025:1025'```, ```ports: - '8025:8025'```
 
+Net als bij de database leggen deze commando's een koppeling (mapping) vast tussen de interne poorten van de container en de poorten van de host.
+
 Het uitvoeren van het bestand kan eenvoudig worden gedaan met het volgende commando (zorg ervoor dat je in de map staat waar het docker-compose bestand zich bevindt).
 ```sh
 ~$ docker-compose up
