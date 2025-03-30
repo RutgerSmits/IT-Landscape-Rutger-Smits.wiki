@@ -16,8 +16,48 @@ Daarna worden alle packages geïnstalleerd en nodigt Docker je uit jezelf aan te
 
 ![05DockerRegister](https://github.com/user-attachments/assets/f35353c3-664b-4321-b62c-15aa6728a3f7)
 
-
 # Basiscommando's
+### Container opstarten
+```sh
+~$ docker run <image>
+```
+Het run-commando gaat op zoek naar een image en activeert op basis daarvan een container. Als het gevaagde image niet aanwezig is in de lokale omgeving, wordt het gedownloaded vanaf een configureerbare reeks bronnen.
+
+Zonder parameters neemt dit commando het proces van het commandovenster over. Met de optie -d gaat het proces naar de achtergrond en kun je nieuwe commando's lanceren.
+
+De meeste images willen met de buitenwereld communiceren via één of meer poorten. De optie -p verbindt poortnummers van de container met poortnummers van de host waarop Docker draait.
+
+```sh
+~$ docker run -p <hostport>:<containerport> <image>
+```
+
+#### Voorbeeld
+Het volgende commando lanceert een eenvoudige container met een webserver die de Docker 101 tutorial toont op poort 1234:
+
+```sh
+~$ docker run -dp 1234:80 docker/getting-started
+```
+
+Als je dit commando voor de eerste keer uitvoert, haalt Docker het image vanaf Docker Hub.
+
+![06DockerRun](https://github.com/user-attachments/assets/d8006c5e-1899-45ab-9184-bee9eafd2ea4)
+
+Daarna kun je de plaatselijke versie van de tutorial vinden op de URL [http://localhost:1234](http://localhost:1234)
+
+### Containers oplijsten
+```sh
+~$ docker ps
+```
+### Image maken
+```sh
+~$ docker build
+```
+### Verschillende images combineren
+```sh
+~$ docker compose
+```
+
+
 # Dockerfile
 # Docker Compose
 Zoals we hebben gezien, is het opzetten en uitvoeren van een Docker-container eenvoudig. In de praktijk zul je echter vaak meerdere containers moeten stoppen, updaten en opnieuw opstarten bij elke wijziging aan de applicatie. Dit kan al snel veel werk opleveren. Om dit te vergemakkelijken, bestaat Docker Compose. Met Docker Compose kun je met een _docker-compose_ bestand snel alle benodigde containers bouwen en opstarten.
