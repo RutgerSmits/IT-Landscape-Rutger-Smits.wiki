@@ -9,7 +9,7 @@ We configureren Drupal met een onderliggende PostgreSQL database. Dat gaat het m
 services:
   postgres:
     image: postgres:latest
-    restart: always
+    restart: always # herstart de service al hij stopt, tenzij manueel met docker stop
     ports:
       - "5432:5432"
     environment:
@@ -23,7 +23,7 @@ services:
 
   drupal:
     image: drupal:latest
-    restart: always
+    restart: always # herstart de service al hij stopt, tenzij manueel met docker stop
     ports:
       - "80:80"
     environment:
@@ -32,15 +32,15 @@ services:
       DRUPAL_DB_USER: user
       DRUPAL_DB_PASSWORD: pass
     depends_on:
-      - postgres
+      - postgres # enkel uitvoeren als postgres service voltooid is
     networks:
       - drupal_network
 
 volumes:
-  pg_data:
+  pg_data:  # voor data persistentie
 
 networks:
-  drupal_network:
+  drupal_network:  # voor interne communicatie tussen drupal en postgres
 ```
 
 We starten de twee services met het commando ```docker-compose up -d```.
