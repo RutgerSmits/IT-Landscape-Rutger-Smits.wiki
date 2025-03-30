@@ -48,6 +48,10 @@ Daarna kun je de plaatselijke versie van de tutorial vinden op de URL [http://lo
 ```sh
 ~$ docker ps
 ```
+Met dit commando kun je de actieve docker containers bekijken. Als je de optie -all bijvoegt, kun je ook de containers die uit staan bekijken. Dit commando is handig om de ids van containers op te zoeken. Die heb je namelijk nodig om de containers te stoppen en opnieuw op te starten.
+
+![07DockerPs](https://github.com/user-attachments/assets/b054e994-120d-4aa0-99e3-69aa29ce9560)
+
 ### Image maken
 ```sh
 ~$ docker build
