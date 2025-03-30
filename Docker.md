@@ -70,8 +70,15 @@ Als we het effect van deze container willen zien, moeten we hem starten met het 
 
 ### Verschillende images combineren
 ```sh
-~$ docker compose
+~$ docker-compose up
 ```
+In praktische toepassingen moeten vaak een groot aantal containers samenwerken. Die samenwerking wordt beschreven in een docker-compose file waarvan het formaat hieronder wordt beschreven. Als de huidige map een file met de naam docker-compose.yaml bevat, dan kunnen de containers gestart worden met het commando docker-compose up en gestopt met docker-compose down. Het up commando heeft ook de -d optie om in de achtergrond te draaien.
+
+![10DockerCompose](https://github.com/user-attachments/assets/ebdc4d99-9cdc-4552-b10f-4ab25c6e762a)
+
+Daarna kun je de naar [http://localhost:8025](http://localhost:8025) gaan waarop MailHog draait. Postgres is een beetje moeilijker om te verifiëren, maar als je naar [http://localhost:5432](http://localhost:5432) gaat, krijg je tenminste geen 404 error.
+
+![11MailHog](https://github.com/user-attachments/assets/40120445-84fe-4c83-b211-396741dc0c77)
 
 # Dockerfile
 Een Dockerfile is een tekstbestand dat beschrijft hoe een nieuwe image moet worden aangemaakt met het build commando. De meeste Dockerfiles gaan uit van een bestaande image en voegen daar iets aan toe; bijvoorbeeld uitgaande van een Ubuntu image maken we een nieuwe image aan die één bepaald programma in de Ubuntu omgeving laat draaien.
@@ -109,7 +116,7 @@ CMD specificeert een commando dat wordt uitgevoerd bij het starten van de contai
 # Docker Compose
 Zoals we hebben gezien, is het opzetten en uitvoeren van een Docker-container eenvoudig. In de praktijk zul je echter vaak meerdere containers moeten stoppen, updaten en opnieuw opstarten bij elke wijziging aan de applicatie. Dit kan al snel veel werk opleveren. Om dit te vergemakkelijken, bestaat Docker Compose. Met Docker Compose kun je met een _docker-compose_ bestand snel alle benodigde containers bouwen en opstarten.
 ## Voorbeeld
-Het volgende voorbeeld komt van een Spring Boot applicatie die communiceerd met een PostgreSQL database en een MailHog mail client. De applicatie zelf wordt niet gecontaineriseerd.
+Het volgende voorbeeld komt van een Spring Boot applicatie die communiceert met een PostgreSQL database en een MailHog mail client. De applicatie zelf wordt niet gecontaineriseerd.
 ```yaml
 services:
   database:
