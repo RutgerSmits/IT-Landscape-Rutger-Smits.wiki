@@ -3,27 +3,64 @@ Content Management Systemen stellen de gebruiker in staat websites te bouwen en 
 De wikipagina gaat ervan uit dat je de pagina over Docker gelezen en begrepen hebt.
 
 # Drupal opstarten
-Installeer Docker Desktop als je dat nog niet gedaan hebt.
-Open een commandovenster en typ het volgende:
-```sh
-~$ docker run -dp 80:80 drupal
+We configureren Drupal met een onderliggende PostgreSQL database. Dat gaat het makkelijkst met een docker-compose file waarin zowel het communicatienetwerk als het data volume gedefinieerd worden. Hier is de yaml file:
+
+```yaml
+services:
+  postgres:
+    image: postgres:latest
+    restart: always
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: drupal
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: pass
+    networks:
+      - drupal_network
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+
+  drupal:
+    image: drupal:latest
+    restart: always
+    ports:
+      - "80:80"
+    environment:
+      DRUPAL_DB_HOST: postgres
+      DRUPAL_DB_NAME: drupal
+      DRUPAL_DB_USER: user
+      DRUPAL_DB_PASSWORD: pass
+    depends_on:
+      - postgres
+    networks:
+      - drupal_network
+
+volumes:
+  pg_data:
+
+networks:
+  drupal_network:
 ```
-![12DrupalRun](https://github.com/user-attachments/assets/5122eff2-3799-4957-808e-582edee02c02)
 
-Drupal heeft een aparte database container nodig. In hetzelfde commandovenster typ het volgende:
-```sh
-~$ docker run -dp 5432:5432 -e POSTGRES_DB=drupal -e POSTGRES_USER=user -e POSTGRES_PASSWORD=pass postgres:15
-```
-![13PostgresRun](https://github.com/user-attachments/assets/9a42471e-b670-4f16-a098-74e638cf8ed3)
+We starten de twee services met het commando ```docker-compose up -d```.
 
-Surf naar [http://localhost:80](http://localhost:80).
+De Drupal interface vraagt nu nog wat configuratie vanaf het [startscherm](http://localhost:80).
 
-Kies je favoriete taal en ga verder.
+In het eerste scherm moeten we alleen maar de interfacetaal kiezen.
 
-Kies het standaard installatie profiel en ga verder.
+![14DrupalTaal](https://github.com/user-attachments/assets/be169062-01ec-4153-8f6a-4957d91f7393)
 
-![14InstallatieProfiel](https://github.com/user-attachments/assets/9c795d4d-d465-4b08-9372-f78e4fe3892b)
+In het tweede scherm kiezen we voor de standaard installatie.
 
-Kies voor een PostgreSQL database en vul de parameters in (password is pass in mijn voorbeeld). Verifieer in de advanced options dat de host die je gekozen heb bij het runnen van de container van de database dezelfde is (localhost:5432 in mijn voorbeeld).
+![15DrupalInstallatie](https://github.com/user-attachments/assets/0829c719-2dd0-4f06-a2b9-69b487a174b9)
 
-![15InstallatieDb](https://github.com/user-attachments/assets/ad416bc1-b244-4cab-945b-99024e7617e1)
+In het derde scherm kiezen we als parameters de parameters die we hebben meegegeven in de database service in de compose file. Als Host kiezen we de naam die Docker aan de container gegeven heeft.
+
+![16DrupalDb](https://github.com/user-attachments/assets/71a589ea-7a88-48a0-bbe5-0d367f328db2)
+
+In het vierde scherm creëeren we de nieuwe website.
+
+![17DrupalSiteConfig](https://github.com/user-attachments/assets/632e8e8f-5d41-43a2-af73-02e92139417e)
+
+Na op save and continue te drukken, zal je website voor je klaar staan.
