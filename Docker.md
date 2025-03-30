@@ -7,6 +7,16 @@ Docker is een van de softwaretools die containers ondersteunt en waarover deze w
 <img src="https://cdn.freebiesupply.com/logos/large/2x/docker-logo-png-transparent.png" alt="docker logo" width="200"/>
 
 # Installatie
+Download de Docker Desktop installer vanaf de [officiële website](https://www.docker.com/).
+Bij de installatie zijn er weinig opties om aan- of af te vinken, eigenlijk alleen of je een snelkoppeling wil.
+
+![01DockerInstaller](https://github.com/user-attachments/assets/7f49c865-0e3e-4fc4-914e-16fe2b00a9bd)
+
+Daarna worden alle packages geïnstalleerd en nodigt Docker je uit jezelf aan te melden. Dit is een optionele stap, maar we raden hem wel aan, omdat sommige functies hiervan afhangen.
+
+![05DockerRegister](https://github.com/user-attachments/assets/f35353c3-664b-4321-b62c-15aa6728a3f7)
+
+
 # Basiscommando's
 # Dockerfile
 # Docker Compose
