@@ -63,6 +63,38 @@ Met dit commando kun je de actieve docker containers bekijken. Als je de optie -
 
 
 # Dockerfile
+Een Dockerfile is een tekstbestand dat beschrijft hoe een nieuwe image moet worden aangemaakt met het build commando. De meeste Dockerfiles gaan uit van een bestaande image en voegen daar iets aan toe; bijvoorbeeld uitgaande van een Ubuntu image maken we een nieuwe image aan die één bepaald programma in de Ubuntu omgeving laat draaien.
+
+```
+FROM ubuntu:latest
+WORKDIR /app
+COPY hello.sh /app/hello.sh
+RUN chmod +x /app/hello.sh
+CMD ["/bin/bash", "/app/hello.sh"]
+```
+
+* ```FROM ubuntu:latest```
+
+De FROM clausule benoemt de bestaande image waarop onze image gebaseerd zal zijn.
+
+* ```WORKDIR /app```
+
+WORKDIR zet de huidige werkmap voor de daaropvolgende commando's zoals RUN en CMD.
+
+* ```COPY hello.sh /app/hello.sh```
+
+COPY kopieert een bestaand hello.sh bestand naar de omgeving van de image. We hebben een bestand geprepareerd met een eenvoudig shell commando:
+
+```echo "hello Rutger"```
+
+* ```RUN chmod +x /app/hello.sh```
+
+RUN voert een Ubuntu specifiek commando uit tijdens de build, typisch om software te installeren of te configureren. In dit geval maken we ons shell script uitvoerbaar.
+
+* ```CMD ["/bin/bash", "/app/hello.sh"]```
+
+CMD specificeert een commando dat wordt uitgevoerd bij het starten van de container. Zowel RUN als CMD activeren commando's, maar bij RUN is dit een onderdeel van het bouwen van een image (éénmalig en permanent), terwijl dit bij CMD elke keer opnieuw wordt uitgevoerd en geen permanente verandering van het image veroorzaakt.
+
 # Docker Compose
 Zoals we hebben gezien, is het opzetten en uitvoeren van een Docker-container eenvoudig. In de praktijk zul je echter vaak meerdere containers moeten stoppen, updaten en opnieuw opstarten bij elke wijziging aan de applicatie. Dit kan al snel veel werk opleveren. Om dit te vergemakkelijken, bestaat Docker Compose. Met Docker Compose kun je met een _docker-compose_ bestand snel alle benodigde containers bouwen en opstarten.
 ## Voorbeeld
