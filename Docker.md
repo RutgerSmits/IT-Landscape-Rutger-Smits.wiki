@@ -54,13 +54,24 @@ Met dit commando kun je de actieve docker containers bekijken. Als je de optie -
 
 ### Image maken
 ```sh
-~$ docker build
+~$ docker build -t <image-naam> <locatie-van-Dockerfile>
 ```
+Het build commando construeert een nieuwe image aan de hand van een speciaal geformateerde Dockerfile (zie hieronder).
+
+#### Voorbeeld
+
+Het volgende commando gaat ervan uit dat de huidige map een Dockerfile bevat en het hieronder beschreven hello.sh bestand. Het maakt een image aan met de naam hello-rutger.
+
+![08DockerBuild](https://github.com/user-attachments/assets/d10391d4-0f15-425e-a5a5-7acd0ef76797)
+
+Als we het effect van deze container willen zien, moeten we hem starten met het docker run commando, zonder de -d optie te gebruiken (anders gaat de output naar /dev/null).
+
+![09DockerHello](https://github.com/user-attachments/assets/2efd362e-1575-4e56-b92f-50b43c466726)
+
 ### Verschillende images combineren
 ```sh
 ~$ docker compose
 ```
-
 
 # Dockerfile
 Een Dockerfile is een tekstbestand dat beschrijft hoe een nieuwe image moet worden aangemaakt met het build commando. De meeste Dockerfiles gaan uit van een bestaande image en voegen daar iets aan toe; bijvoorbeeld uitgaande van een Ubuntu image maken we een nieuwe image aan die één bepaald programma in de Ubuntu omgeving laat draaien.
