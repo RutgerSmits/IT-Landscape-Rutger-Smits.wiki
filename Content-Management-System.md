@@ -63,4 +63,42 @@ In het vierde scherm creëeren we de nieuwe website.
 
 ![17DrupalSiteConfig](https://github.com/user-attachments/assets/632e8e8f-5d41-43a2-af73-02e92139417e)
 
-Na op save and continue te drukken, zal je website voor je klaar staan.
+Na op save and continue te drukken, zal het skelet van je website voor je klaar staan.
+
+# Pagina aanmaken
+Als voorbeeld gaan we een pagina aanmaken met ons CV erop.
+
+Linksboven zit de knop content om pagina's aan te maken en te beheren.
+
+![18CV01](https://github.com/user-attachments/assets/6ac7a4bc-c860-4a09-8d1c-fd48205a4fe4)
+
+In het begin is de lijst van pagina's leeg. Klik op Add content om een nieuwe pagina aan te maken.
+
+![19CV02](https://github.com/user-attachments/assets/9a7b5517-9d33-4e56-9f19-197fc3a65122)
+
+Kies voor basic page.
+
+![20CV03](https://github.com/user-attachments/assets/fa3e12c2-cbaa-4182-82f4-faced98ef9ef)
+
+Nu komen we in de eigenlijke editor. In het gedeelte 'body' is er de keuze tussen drie graden van complexiteit voor wat betreft de mogelijkheden tot editing. Het is ook mogelijk rechtstreeks in html te coderen. Afbeeldingen kunnen geuploaded worden of rechtstreeks geplakt in de editor.
+
+![22CVEditing](https://github.com/user-attachments/assets/f4eecbc6-2979-4089-b707-ba8d239020f9)
+
+Bij het bewaren, is er een optionele setting 'published'. Een pagina die nog niet gepubliceerd is, is alleen toegankelijk voor beheerders van de website.
+
+De pagina is nu bewaard, al dan niet gepubliceerd met een genummerd adres zoals localhost/node/2. We kunnen de pagina ook associëren met een betekenisvolle padnaam zoals localhost/aboutme. Daarvoor bevindt zich rechts in het bewerkingsvenster het veld URL-alias.
+
+![24CVAlias](https://github.com/user-attachments/assets/e3fdecf9-5e3d-4447-b9df-c32b48becf9c)
+
+De pagina is nu toegankelijk via de URL [http://localhost:80/aboutme](http://localhost:80/aboutme).
+
+![25CVUpdated](https://github.com/user-attachments/assets/9077ae20-1534-4f97-801f-2e5162d37f0d)
+
+Je kunt ook de pagina promoveren tot hoofdpagina door naar content te gaan en hierbij 'Promote to front page' te kiezen'.
+
+![25CVPromotion](https://github.com/user-attachments/assets/1e117b4c-6332-499b-ad72-a2d0213138c4)
+
+### Finaal resultaat
+We vervolledigen nu de pagina en publiceren het resultaat.
+
+![26CVResult](https://github.com/user-attachments/assets/49e6e694-4f64-43a5-bf33-e1fc82f585df)
