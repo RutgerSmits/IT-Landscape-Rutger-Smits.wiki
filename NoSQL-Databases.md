@@ -3,3 +3,38 @@ Een NoSQL database is een database waarbij er weinig tot geen SQL een rol speelt
 De voordelen van NoSQL databases liggen in hun flexibele schema's, schaalbaarheid en performantie.
 
 In deze wiki zal de focus gelegd worden op één bepaalde databank MongoDB. MongoDB is een document-based database.
+
+# MongoDB opstarten
+
+We configureren MongoDB met de nodige beheersoftware Mongo Express.
+
+```yaml
+services:
+  mongo:
+    image: mongo:latest
+    container_name: mongodb
+    restart: always
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: pass
+    volumes:
+      - mongo_data:/data/db
+
+  mongo-express:
+    image: mongo-express:latest
+    container_name: mongo_express
+    restart: always
+    ports:
+      - "8081:8081"
+    depends_on:
+      - mongo
+    environment:
+      ME_CONFIG_MONGODB_ADMINUSERNAME: admin
+      ME_CONFIG_MONGODB_ADMINPASSWORD: pass
+      ME_CONFIG_MONGODB_SERVER: mongo
+
+volumes:
+  mongo_data:
+```
