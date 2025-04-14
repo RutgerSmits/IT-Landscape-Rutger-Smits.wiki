@@ -6,7 +6,7 @@ In deze wiki zal de focus gelegd worden op één bepaalde databank MongoDB. Mong
 
 # MongoDB opstarten
 
-We configureren MongoDB met de nodige beheersoftware Mongo Express.
+We configureren MongoDB met de nodige beheersoftware Mongo Express. We maken hierbij ook een volume aan om de data te persisteren.
 
 ```yaml
 services:
