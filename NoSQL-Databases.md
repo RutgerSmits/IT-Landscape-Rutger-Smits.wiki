@@ -38,3 +38,22 @@ services:
 volumes:
   mongo_data:
 ```
+
+# Backup maken
+
+```sh
+docker exec mongodb mongodump --username=admin --password=pass --authenticationDatabase=admin --out=/data/backup
+```
+```sh
+docker cp mongodb:/data/backup ./backup
+```
+# Backup herstellen
+
+```sh
+cp ./backup mongodb:/data/backup
+```
+```sh
+docker exec mongodb mongorestore --username=admin --password=pass --authenticationDatabase=admin /data/backup
+```
+
+bovenstaande code is getest en succesvol
