@@ -39,7 +39,8 @@ volumes:
   mongo_data:
 ```
 
-# Backup maken
+# Backup maken en herstellen
+### Backup maken
 
 ```sh
 docker exec mongodb mongodump --username=admin --password=pass --authenticationDatabase=admin --out=/data/backup
@@ -47,8 +48,12 @@ docker exec mongodb mongodump --username=admin --password=pass --authenticationD
 ```sh
 docker cp mongodb:/data/backup ./backup
 ```
-# Backup herstellen
+De backup is nu succesvol gemaakt.
 
+### Backup herstellen
+
+We gaan nu uittesten of de backup succesvol was door de magweg database te verwijderen en dan te herstellen via de backup.
+Verwijder als eerste de magweg database via de Mongo Express interface.
 ```sh
 cp ./backup mongodb:/data/backup
 ```
