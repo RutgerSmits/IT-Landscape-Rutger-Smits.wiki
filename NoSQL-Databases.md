@@ -105,11 +105,21 @@ Mongo schrijft de informatie in json formaat naar één subfolder per database. 
 
 We gaan nu uittesten of de backup succesvol was door de magweg database te verwijderen en dan te herstellen via de backup.
 Verwijder als eerste de magweg database via de Mongo Express interface.
+
+De restore bestaat net als de backup uit twee stappen, maar dan in de omgekeerde volgorde. Eerst kopiëren we de backup bestanden van het lokale filesysteem naar het filesysteem van de container.
+
 ```sh
-cp ./backup mongodb:/data/backup
+docker cp ./backup mongodb:/data/
 ```
+
+Daarna herstellen we de database met het mongorestore commando.
+
 ```sh
 docker exec mongodb mongorestore --username=admin --password=pass --authenticationDatabase=admin /data/backup
 ```
 
-bovenstaande code is getest en succesvol
+![33RestoreCLI](https://github.com/user-attachments/assets/2d9e2070-7d46-459a-9fe2-878ba11a510d)
+
+We kunnen het effect verifiëren door de webpagina van Mongo Express te verversen (de database magweg verschijnt opnieuw) en daarna naar ons enige document te navigeren.
+
+![34RestoreWeb](https://github.com/user-attachments/assets/f3cfa72e-1938-456a-9cc7-9152f1cbae67)
