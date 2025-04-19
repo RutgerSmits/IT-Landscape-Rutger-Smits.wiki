@@ -63,6 +63,24 @@ Na het inloggen als admin krijgen we het volgende overzichtscherm:
 
 ![27MongoDBHome](https://github.com/user-attachments/assets/c4d53b78-2c5e-43d9-978e-e54e5429f935)
 
+# Gebruik van MongoDB via de command line
+
+Om in een terminal op onze plaatselijke computer in te loggen bij mongodb voeren we het commando mongosh in bij de shell van de Docker container.
+```sh
+docker exec -it mongodb mongosh --username=admin --password=pass
+```
+We krijgen nu de specifieke prompt van mongodb.
+
+![28MongoShPrompt](https://github.com/user-attachments/assets/13664fb9-4b84-48bd-87fe-cfca5c154c7c)
+
+We kunnen nu rechtstreeks interageren met de mongodb container. De volgende commando's creëren een document in een collectie in een database. Omdat de collectie en de database nog niet bestaan, worden ze automatisch aangemaakt.
+
+![29MongoCreate](https://github.com/user-attachments/assets/3950404e-f560-4bbb-9859-61b8e77baafa)
+
+Het commando use magweg creëert op zich nog geen database: dat gebeurt pas wanneer we een collectie en document toevoegen. Het resultaat kunnen we bekijken in Mongo Express.
+
+![30MongoExpressResult](https://github.com/user-attachments/assets/fdae9fa4-5dba-4da1-88b7-aa0cfb230bf7)
+
 # Backup maken en herstellen
 ### Backup maken
 
