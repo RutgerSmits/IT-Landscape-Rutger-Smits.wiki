@@ -16,6 +16,10 @@ Een MongoDB-database is niet opgebouwd uit tabellen, zoals bij een relationele d
 
 Dit model maakt MongoDB _horizontaal schaalbaar:_ een NoSQL database kan gemakkelijk verdeeld worden over verscheidene servers. Het is ook _flexibel_ omdat de documenten binnen één collectie niet allemaal dezelfde keys moeten hebben, zoals bij de kolommen van een relationele tabel. De _performantiewinst_ uit zich vooral bij leesoperaties door duplicatie of embedding van verwante gegevens.
 
+### Toepassingen
+
+MongoDB en andere NoSQL-systemen kunnen in principe overal worden toegepast waar een relationele database normaal gesproken de persistentielaag verzorgt. Hun voordeel komt vooral tot uiting in situaties waarin het datamodel snel kan veranderen. Voorbeelden hiervan zijn: webapplicaties waarbij gebruikersprofielen variabele velden bevatten, webshops met uiteenlopende producteigenschappen, en machine learning-toepassingen met grote hoeveelheden semi-gestructureerde data.
+
 # MongoDB opstarten
 
 We configureren MongoDB met de nodige beheersoftware Mongo Express. We maken hierbij ook een volume aan om de data te persisteren.
