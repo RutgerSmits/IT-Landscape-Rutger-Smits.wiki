@@ -4,6 +4,18 @@ De voordelen van NoSQL databases liggen in hun flexibele schema's, schaalbaarhei
 
 In deze wiki zal de focus gelegd worden op één bepaalde databank MongoDB. MongoDB is een document-based database.
 
+Een MongoDB-database is niet opgebouwd uit tabellen, zoals bij een relationele database, maar uit collecties van documenten. Een collectie speelt de rol van een tabel, waarbij de afzonderlijke documenten als records fungeren. Op het laagste niveau is een document een JSON-datastructuur. Een typisch document is een verzameling key-valueparen. De keys kunnen worden geïnterpreteerd zoals de kolommen van een relationele tabel.
+
+```
+{
+    _id: ObjectId('68038c32249a5e2d38905fd9'),
+    name: 'groen',
+    hex: '00FF00'
+}
+```
+
+Dit model maakt MongoDB _horizontaal schaalbaar:_ een NoSQL database kan gemakkelijk verdeeld worden over verscheidene servers. Het is ook _flexibel_ omdat de documenten binnen één collectie niet allemaal dezelfde keys moeten hebben, zoals bij de kolommen van een relationele tabel. De _performantiewinst_ uit zich vooral bij leesoperaties door duplicatie of embedding van verwante gegevens.
+
 # MongoDB opstarten
 
 We configureren MongoDB met de nodige beheersoftware Mongo Express. We maken hierbij ook een volume aan om de data te persisteren.
