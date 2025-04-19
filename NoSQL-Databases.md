@@ -22,7 +22,7 @@ MongoDB en andere NoSQL-systemen kunnen in principe overal worden toegepast waar
 
 # MongoDB opstarten
 
-We configureren MongoDB met de nodige beheersoftware Mongo Express. We maken hierbij ook een volume aan om de data te persisteren.
+We configureren MongoDB met de nodige beheersoftware Mongo Express. We maken hierbij ook een volume aan om de data te persisteren. Hier is een Docker-compose file om de twee tools samen te configureren.
 
 ```yaml
 services:
@@ -54,6 +54,14 @@ services:
 volumes:
   mongo_data:
 ```
+
+De eigenlijke database krijgt als container naam mongodb en luistert naar poort 27017 op localhost.
+
+De tweede container heet vanzelfsprekend mongo_express en kan via een browser geraadpleegd worden op [http://localhost:8081](http://localhost:8081).
+
+Na het inloggen als admin krijgen we het volgende overzichtscherm:
+
+![27MongoDBHome](https://github.com/user-attachments/assets/c4d53b78-2c5e-43d9-978e-e54e5429f935)
 
 # Backup maken en herstellen
 ### Backup maken
