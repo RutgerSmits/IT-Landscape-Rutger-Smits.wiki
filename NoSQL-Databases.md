@@ -84,13 +84,22 @@ Het commando use magweg creëert op zich nog geen database: dat gebeurt pas wann
 # Backup maken en herstellen
 ### Backup maken
 
+Het commando om een backup te maken is mongodump. Het volgende Docker commando creëert een backup van alle databases behalve config en local.
+
 ```sh
 docker exec mongodb mongodump --username=admin --password=pass --authenticationDatabase=admin --out=/data/backup
 ```
+
+We kopiëren het resultaat van een folder binnen de Docker container naar een folder van het lokale filesysteem.
 ```sh
 docker cp mongodb:/data/backup ./backup
 ```
-De backup is nu succesvol gemaakt.
+
+![31BackupCLI](https://github.com/user-attachments/assets/d15eae55-c42a-4d44-a485-06e435f00b6d)
+
+Mongo schrijft de informatie in json formaat naar één subfolder per database. Dat de backup succesvol is, zien we in de explorer.
+
+![32BackupExplorer](https://github.com/user-attachments/assets/7d1f2dc0-73b7-4dd1-83d0-cdc15a74f5e6)
 
 ### Backup herstellen
 
