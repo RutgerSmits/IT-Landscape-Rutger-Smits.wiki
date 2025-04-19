@@ -123,3 +123,9 @@ docker exec mongodb mongorestore --username=admin --password=pass --authenticati
 We kunnen het effect verifiëren door de webpagina van Mongo Express te verversen (de database magweg verschijnt opnieuw) en daarna naar ons enige document te navigeren.
 
 ![34RestoreWeb](https://github.com/user-attachments/assets/f3cfa72e-1938-456a-9cc7-9152f1cbae67)
+
+# Sharding
+## Algemeen overzicht
+## Voorbeeld met 2 shards
+### Docker Compose
+### Werking
