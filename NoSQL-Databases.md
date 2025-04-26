@@ -202,6 +202,22 @@ volumes:
 
 Alle 4 de services zijn gebaseerd op hetzelfde mongo image. De configuratieserver en de afzonderlijke shards hebben persistente volumes. De router heeft dit niet nodig, omdat deze zelf geen gegevens opslaat. De publieke interface is poort 27020 van de localhost, die gemapped wordt naar poort 27017 van de router. Er is ook een shell-script om de router te initialiseren.
 
-Deze code volstaat niet voor een draaiend systeem. Na het uitvoeren van `docker-compose up` is nog wat initialisatie nodig op de afzonderlijke servers. We loggen in op elk van de afzonderlijke containers om een shell-commando uit te voeren.
+Deze code volstaat niet voor een draaiend systeem. Na het uitvoeren van `docker-compose up` is nog wat initialisatie nodig op de afzonderlijke servers. We loggen in op elk van de afzonderlijke containers om een mongoshell-commando uit te voeren.
+
+![35ShardConfig](https://github.com/user-attachments/assets/dc7d1773-d930-4581-b8fd-1f4e3eb6893e)
+
+De initialisatie van de shards gebeurt als volgt:
+
+![36Shard1](https://github.com/user-attachments/assets/241e44e7-f234-441f-8c14-a2b95ad8398f)
+
+![37Shard2](https://github.com/user-attachments/assets/084a20d2-a6a6-4351-980e-22278bee92cc)
+
+We vertellen aan de router waar hij de shards kan vinden.
+
+![38RouterLogIn](https://github.com/user-attachments/assets/27713009-f089-47c1-8303-921d6ad3379a)
+
+![39RouterAddShards](https://github.com/user-attachments/assets/59ff16f7-8527-4cb9-815e-001f9abcf0d7)
 
 ### Werking
+
+Nu is de configuratie klaar en kunnen we de gedistribueerde gegevensopslag demonstreren.
