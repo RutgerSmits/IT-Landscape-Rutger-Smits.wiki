@@ -81,6 +81,10 @@ Het commando use magweg creëert op zich nog geen database: dat gebeurt pas wann
 
 ![30MongoExpressResult](https://github.com/user-attachments/assets/fdae9fa4-5dba-4da1-88b7-aa0cfb230bf7)
 
+## Persistentie
+
+Deze database is persistent in de zin dat de collecties en gegevens het verwijderen en heropbouwen van de container overleven. Ze worden namelijk opgeslagen in het Docker Volume mongo_data, dat gemapped wordt naar de directory /data/db van de container.
+
 # Backup maken en herstellen
 ### Backup maken
 
