@@ -220,4 +220,24 @@ We vertellen aan de router waar hij de shards kan vinden.
 
 ### Werking
 
-Nu is de configuratie klaar en kunnen we de gedistribueerde gegevensopslag demonstreren.
+Nu is de configuratie klaar en kunnen we de gedistribueerde gegevensopslag demonstreren. Als eerste stap creëren we een database en een collection die van sharding gebruik maken.
+
+![40enablesharding](https://github.com/user-attachments/assets/7f1a036d-164d-4d0a-9be4-517a0a562b41)
+
+De tweede parameter zegt dat het attribuut userId zal gebruikt worden om de documenten te verdelen over de verschillende shards. We vertellen de server dat de splitsing zal gebeuren bij de waarde 1000. Alle userIds tot en met 1000 blijven op de primary shard (shard1RS) terwijl userIds vanaf 1001 naar een aparte chunk op shard2RS gaan.
+
+![41splitchunk](https://github.com/user-attachments/assets/efa14a11-8b06-4bdf-a519-305292b3d738)
+
+We creëren nu 2 records en laten de router zelf beslissen waar ze worden opgeslagen.
+
+![42inserts](https://github.com/user-attachments/assets/3affb84b-d1d0-4cf5-839c-b5b1666f6f8c)
+
+Een query op de router laat gewoon de 2 records zien: sharding is transparant.
+
+![43routerQuery](https://github.com/user-attachments/assets/d78bae7a-f104-4e7f-bb43-0fb8d8ad1b80)
+
+Als we echter de afzonderlijke shards als databases queryen, zien we telkens één van de twee documenten.
+
+![BobInShard2](https://github.com/user-attachments/assets/c24b4bcc-1225-4357-9bf9-69f7f77a8f37)
+
+![AliceInShard1](https://github.com/user-attachments/assets/efe41f74-5eab-45c3-8dce-4f3d6fc020e6)
