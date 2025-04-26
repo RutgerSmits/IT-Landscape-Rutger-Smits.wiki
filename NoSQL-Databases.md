@@ -125,7 +125,83 @@ We kunnen het effect verifiëren door de webpagina van Mongo Express te ververse
 ![34RestoreWeb](https://github.com/user-attachments/assets/f3cfa72e-1938-456a-9cc7-9152f1cbae67)
 
 # Sharding
+Databases met een zeer grote hoeveelheid gegevens kunnen de capaciteit van één afzonderlijke server te boven gaan. Sharding is de oplossing die MongoDB biedt voor gedistribueerde gegevensopslag.
+
 ## Algemeen overzicht
+Sharding maakt gebruik van verschillende MongoDB instanties die elk een bepaalde rol opnemen. De _router_ vormt de zichtbare laag voor de clients en presenteert zich naar buiten als een gewone MongoDB instantie. Onder de motorkap zitten verscheidene _shards_ die de router als enige client hebben. Het is dus niet de bedoeling dat extern clients de afzonderlijke shards aanspreken, al laten wij deze mogelijkheid wel open om de technologie te demonstreren. De _configuratie server_ is een meta database die de router helpt bij het coordineren van de shards.
+
+![sharding](https://github.com/user-attachments/assets/5dfc1e58-c36d-426d-a2db-cb300e0607b0)
+
 ## Voorbeeld met 2 shards
-### Docker Compose
+We bouwen nu met Docker een minimale configuratie met een router, een configuratie server en 2 shards. De compose file ziet er als volgt uit.
+
+```yaml
+services:
+  # Config Server
+  configsvr:
+    image: mongo
+    container_name: configsvr
+    command: ["mongod", "--configsvr", "--replSet", "cfgRS", "--port", "27019"]
+    ports:
+      - "27019:27019"
+    volumes:
+      - config_data:/data/db
+
+  # Shard 1
+  shard1:
+    image: mongo
+    container_name: shard1
+    command: ["mongod", "--shardsvr", "--replSet", "shard1RS", "--port", "27018"]
+    ports:
+      - "27018:27018"
+    volumes:
+      - shard1_data:/data/db
+
+  # Shard 2
+  shard2:
+    image: mongo
+    container_name: shard2
+    command: ["mongod", "--shardsvr", "--replSet", "shard2RS", "--port", "27017"]
+    ports:
+      - "27017:27017"
+    volumes:
+      - shard2_data:/data/db
+
+  # Router
+  mongos:
+    image: mongo
+    container_name: mongos
+    depends_on:
+      - configsvr
+      - shard1
+      - shard2
+    command: >
+      bash -c '
+        echo "Waiting for config server to become PRIMARY...";
+        until mongosh --host configsvr --port 27019 --eval "rs.isMaster().ismaster" | grep true; do
+          echo "Not yet primary - retrying in 1s..."; sleep 1;
+        done;
+        echo "Config server ready. Starting mongos...";
+        mongos --configdb cfgRS/configsvr:27019
+        " &&
+        mongosh --port 27018 --eval "
+          rs.initiate({_id: \"shard1RS\", members: [{ _id : 0, host : \"shard1:27018\" }]});
+        " &&
+        mongosh --port 27017 --eval "
+          rs.initiate({_id: \"shard2RS\", members: [{ _id : 0, host : \"shard2:27017\" }]});
+        "
+      '
+    ports:
+      - "27020:27017"
+
+volumes:
+  config_data:
+  shard1_data:
+  shard2_data:
+```
+
+Alle 4 de services zijn gebaseerd op hetzelfde mongo image. De configuratieserver en de afzonderlijke shards hebben persistente volumes. De router heeft dit niet nodig, omdat deze zelf geen gegevens opslaat. De publieke interface is poort 27020 van de localhost, die gemapped wordt naar poort 27017 van de router. Er is ook een shell-script om de router te initialiseren.
+
+Deze code volstaat niet voor een draaiend systeem. Na het uitvoeren van `docker-compose up` is nog wat initialisatie nodig op de afzonderlijke servers. We loggen in op elk van de afzonderlijke containers om een shell-commando uit te voeren.
+
 ### Werking
