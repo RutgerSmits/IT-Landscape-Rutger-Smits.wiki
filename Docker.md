@@ -76,7 +76,7 @@ In praktische toepassingen moeten vaak een groot aantal containers samenwerken. 
 
 ![10DockerCompose](https://github.com/user-attachments/assets/ebdc4d99-9cdc-4552-b10f-4ab25c6e762a)
 
-Daarna kun je de naar [http://localhost:8025](http://localhost:8025) gaan waarop MailHog draait. Postgres is een beetje moeilijker om te verifiëren, maar als je naar [http://localhost:5432](http://localhost:5432) gaat, krijg je tenminste geen 404 error.
+Daarna kun je naar [http://localhost:8025](http://localhost:8025) gaan waarop MailHog draait. Postgres is een beetje moeilijker om te verifiëren, maar als je naar [http://localhost:5432](http://localhost:5432) gaat, krijg je tenminste geen 404 error.
 
 ![11MailHog](https://github.com/user-attachments/assets/40120445-84fe-4c83-b211-396741dc0c77)
 
