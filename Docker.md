@@ -10,7 +10,10 @@ Docker is een van de softwaretools die containers ondersteunt en waarover deze w
 <img src="https://cdn.freebiesupply.com/logos/large/2x/docker-logo-png-transparent.png" alt="docker logo" width="200"/>
 
 # Installatie
-Download de Docker Desktop installer vanaf de [officiële website](https://www.docker.com/).
+Download de Docker Desktop installer vanaf de [officiële website](https://www.docker.com/). Kies voor de versie die bij jouw besturingssysteem past. In mijn geval is dit Windows AMD64.
+
+![46DockerChooseWisely](https://github.com/user-attachments/assets/7e28eace-10c2-489d-8042-c13ccb612e14)
+
 Bij de installatie zijn er weinig opties om aan- of af te vinken, eigenlijk alleen of je een snelkoppeling wil.
 
 ![01DockerInstaller](https://github.com/user-attachments/assets/7f49c865-0e3e-4fc4-914e-16fe2b00a9bd)
