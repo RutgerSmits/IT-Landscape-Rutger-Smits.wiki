@@ -1,4 +1,11 @@
-Content Management Systemen stellen de gebruiker in staat websites te bouwen en te onderhouden zonder gespecialiseerde IT kennis. Een voorbeeld van zo een CMS is Drupal. Drupal is het CMS waarover deze pagina zal gaan. De reden dat ik liefst Drupal gebruik is omdat het één van de meest populaire CMS is, waardoor er veel bronnen beschikbaar zijn om verdere uitleg te vinden. Ik ga ook gebruik maken van de [officiële Docker image van Drupal](https://hub.docker.com/_/drupal).
+Content Management Systemen stellen de gebruiker in staat websites te bouwen en te onderhouden zonder gespecialiseerde IT kennis. De organisatie van pagina's en onderdelen, het beheer van toegangsrechten en de techniciteit van HTML, CSS en JavaScript worden allemaal afgeschermd door een grafische gebruikersinterface.
+
+De meest voorkomende functies van CMS-en zijn:
+* beheer van gebruikers en rollen
+* organisatie van content (assets) in verzamelingen of repositories
+* samenwerking en versiebeheer
+
+Een voorbeeld van zo een CMS is Drupal. Drupal is het CMS waarover deze pagina zal gaan. De reden dat ik liefst Drupal gebruik is omdat het één van de meest populaire CMS is, waardoor er veel bronnen beschikbaar zijn om verdere uitleg te vinden. Ik ga ook gebruik maken van de [officiële Docker image van Drupal](https://hub.docker.com/_/drupal).
 
 De wikipagina gaat ervan uit dat je de pagina over Docker gelezen en begrepen hebt.
 
