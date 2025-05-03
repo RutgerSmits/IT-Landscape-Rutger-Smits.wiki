@@ -7,6 +7,8 @@ De meest voorkomende functies van CMS-en zijn:
 
 Een voorbeeld van zo een CMS is Drupal. Drupal is het CMS waarover deze pagina zal gaan. De reden dat ik liefst Drupal gebruik is omdat het één van de meest populaire CMS is, waardoor er veel bronnen beschikbaar zijn om verdere uitleg te vinden. Ik ga ook gebruik maken van de [officiële Docker image van Drupal](https://hub.docker.com/_/drupal).
 
+![44DrupalLogo](https://github.com/user-attachments/assets/0efa2599-cd31-4e61-bd25-74ef2f26645b)
+
 De wikipagina gaat ervan uit dat je de pagina over Docker gelezen en begrepen hebt.
 
 # Drupal opstarten
