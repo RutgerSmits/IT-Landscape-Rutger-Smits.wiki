@@ -55,6 +55,16 @@ Met dit commando kun je de actieve docker containers bekijken. Als je de optie -
 
 ![07DockerPs](https://github.com/user-attachments/assets/b054e994-120d-4aa0-99e3-69aa29ce9560)
 
+### (Draaiende) containers inspecteren
+```sh
+~$ docker inspect <container-naam of container-id>
+```
+Met dit commando kun je docker containers inspecteren. Bij het uitvoeren wordt informatie over de container in JSON-formaat teruggestuurd. In het voorbeeld hieronder is kind_sammet de naam van een ubuntu container.
+
+![45DockerInspect](https://github.com/user-attachments/assets/baa76936-6567-40d4-9222-9aa731edef56)
+
+We zien hier bijvoorbeeld dat de container gestopt is omdat het attribuut "Running" de waarde `false` heeft.
+
 ### Image maken
 ```sh
 ~$ docker build -t <image-naam> <locatie-van-Dockerfile>
