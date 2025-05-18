@@ -75,7 +75,7 @@ Dit maakt een skelet van een workflow-file aan en opent hem in een editor.
 We passen dit aan aan onze behoeften.
 
 ```yaml
-name: Docker Image CI
+name: Docker Image CI/CD
 
 on:
   push:
@@ -107,3 +107,21 @@ jobs:
 ```
 
 Als we deze workflow lokaal aanpassen en vervolgens pushen, wordt hij meteen uitgevoerd. Het resultaat zien we in het Actions tabblad.
+
+![04_WorkflowResult](https://github.com/user-attachments/assets/55cee9e0-fc4a-45be-ab52-9444975ab072)
+
+In het Packages tabblad zien we dat onze package gepubliceerd is.
+
+![05_DeployedResult](https://github.com/user-attachments/assets/1abb23b9-37db-493e-8511-de25445d2173)
+
+We kunnen nu lokaal in een commando venster het docker run commando gebruiken om de applicatie te starten vanaf de gepubliceerde image.
+
+```sh
+$ docker run -p 3000:3000 ghcr.io/rutgersmits/voorbeeld-applicatie:latest
+```
+
+![06_DockerRun](https://github.com/user-attachments/assets/3929f706-5edb-4cce-b212-b1946ba6a2c8)
+
+Tot slot testen we de applicatie in een browser-venster.
+
+![07_WebRun](https://github.com/user-attachments/assets/b039e1b7-a888-4f9c-9b92-8134eb9a719a)
