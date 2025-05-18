@@ -38,6 +38,16 @@ volumes:
   todo-mysql-data:
 ```
 
+Voor het gebruik van GitHub Actions maken we ook een Dockerfile aan:
+
+```docker
+FROM node:18-alpine
+WORKDIR /app
+COPY . .
+RUN yarn install --production
+CMD ["node", "src/index.js"]
+```
+
 We vertrekken van een kopie van de bronbestanden op onze lokale machine en we voegen hier een .gitignore bestand aan toe. Ik vul deze aan met de volgende template: [https://github.com/github/gitignore/blob/main/Node.gitignore](https://github.com/github/gitignore/blob/main/Node.gitignore) om de volumineuze bibliotheken van node uit de repository weg te houden.
 
 Met de volgende commando's pushen we de projectbestanden naar de repository:
@@ -53,4 +63,47 @@ Als je dan je GitHub repo ververst zou je het ongeveer volgende moeten zien:
 
 ![01_InitialGitHub](https://github.com/user-attachments/assets/c735925c-2689-421d-8052-a4d2979455c1)
 
-De Docker-gerelateerde bestanden Dockerfile en docker-compose.yaml zullen nog niet aanwezig zijn. We zijn nu klaar om de workflow file op te bouwen.
+We zijn nu klaar om de workflow file op te bouwen.
+In het tabblad Actions bevinden zich templates voor workflows. We kiezen de template voor een Docker Image. Normaal gezien zou deze voorgesteld moeten worden als een van de eerste suggesties. Als dit niet zo is, kun je ernaar zoeken.
+
+![02_CreateAction](https://github.com/user-attachments/assets/4a26e4ac-0b21-40e8-bdaf-5a1c87cbd68b)
+
+Dit maakt een skelet van een workflow-file aan en opent hem in een editor.
+
+![03_EditAction](https://github.com/user-attachments/assets/4e8760d9-3c99-4043-a6db-ae5213be5ff9)
+
+We passen dit aan aan onze behoeften.
+
+```yaml
+name: Docker Image CI
+
+on:
+  push:
+    branches: [ "master" ] # voert de workflow uit telkens wanneer er een push naar de master-branch gedaan wordt
+
+jobs:
+
+  build:
+    runs-on: ubuntu-latest # hier draait het build-proces op, niet de applicatie!
+
+    permissions:
+      packages: write # om packages te schrijven naar de ghcr
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Log in to GitHub Container Registry
+      uses: docker/login-action@v3
+      with:
+        registry: ghcr.io
+        username: ${{ github.actor }}
+        password: ${{ secrets.GITHUB_TOKEN }} # het is mogelijk dat je deze token eerst nog moet aanmaken
+
+    - name: Build the Docker image
+      run: docker build -t ghcr.io/rutgersmits/voorbeeld-applicatie:latest . # maak een image aan de hand van de Dockerfile
+    
+    - name: Push the Docker image
+      run: docker push ghcr.io/rutgersmits/voorbeeld-applicatie:latest # publiceer de image naar ghcr
+```
+
+Als we deze workflow lokaal aanpassen en vervolgens pushen, wordt hij meteen uitgevoerd. Het resultaat zien we in het Actions tabblad.
