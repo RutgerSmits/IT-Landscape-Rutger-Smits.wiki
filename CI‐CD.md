@@ -4,6 +4,18 @@ Vooral complexe applicaties hebben hier baat bij, omdat zonder extra kost elke n
 
 GitHub biedt een CI/CD feature aan in de vorm van Github Actions. De gebruiker definieert automatische handelingen in een workflow file.
 
+## The good old days
+
+In het traditionele waterval model van software ontwikkeling bevat de werkstroom van development tot werkende applicatie verscheidene menselijke handelingen en beslissingen.
+
+* De developer legt zijn code voor aan het QA team
+* In geval van een succesvolle test geeft het QA team groen licht voor een release
+* Als de release klaar is wordt hij door het infrastructuur team op de productieserver geïnstalleerd
+
+In elk van deze stappen kunnen problemen worden vastgesteld, waardoor de cyclus opnieuw moet beginnen. Maar zelfs als er niets fout gaat, kost elke stap nodeloos veel tijd en mankracht. Historisch waren doorlooptijden van meerdere weken geen uitzondering.
+
+CI automatiseert de build, test en release fase. Het schrijven van goede tests met adequate overdekking vertegenwoordigt een belanrgijke initiële kost, maar daarna wordt elke update relatief zeer goedkoop en snel. CD voegt daaraan de deployment naar de productieomgeving toe. Ook hier is een initiële configuratiekost aan verbonden, die al snel terugverdiend wordt.
+
 # Voorbeeld met GitHub Actions
 
 Als voorbeeld nemen we de voorgemaakte applicatie van de docker tutorial op: [https://docs.docker.com/get-started/workshop/02_our_app/](https://docs.docker.com/get-started/workshop/02_our_app/).
